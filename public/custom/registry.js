@@ -1,8 +1,6 @@
 // Define LocationPage custom element
 // Add static title and tag variables for use in NavBar
 export class RegistryPage extends HTMLElement {
-    static title = "Registry";
-    static tag = "registry-page";
 
     // Define custom element constructor
     constructor(){

@@ -1,8 +1,6 @@
 // Define LocationPage custom element
 // Add static title and tag variables for use in NavBar
 export class LocationPage extends HTMLElement {
-    static title = "Location";
-    static tag = "location-page";
 
     // Define custom element constructor
     constructor(){

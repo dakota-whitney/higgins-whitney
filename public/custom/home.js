@@ -2,10 +2,7 @@
 const wedding = new Date("October 10, 2026 05:30:00 PM");
 
 // Define HomePage custom element
-// Add static title and tag variables for use in NavBar
 export class HomePage extends HTMLElement {
-    static title = "Home";
-    static tag = "home-page";
 
     // Define custom element constructor
     constructor(){
@@ -19,6 +16,9 @@ export class HomePage extends HTMLElement {
      */
     connectedCallback(){
         console.log(this.constructor.name + " connected to DOM");
+        const carousel = document.querySelector(".carousel");
+        const bsCarousel = bootstrap.Carousel.getInstance(carousel);
+        this.querySelector("button").onclick = () => bsCarousel.to(5);
         const countdown = this.querySelector("#countdown");
         this.grid = countdown.querySelectorAll(".col");
         this.interval = setInterval(() => this.countdown(), 1000);
@@ -31,7 +31,7 @@ export class HomePage extends HTMLElement {
      * If date hasn't passed, calculate remaining time and set datetime grid text
      */
     countdown(){
-        let remaining = {
+        const remaining = {
             Days: 0,
             Hours: 0,
             Minutes: 0,
@@ -39,7 +39,6 @@ export class HomePage extends HTMLElement {
         };
 
         const now = new Date();
-        const difference = wedding - now;
 
         if(wedding <= now) clearInterval(this.interval);
         else {
@@ -50,8 +49,9 @@ export class HomePage extends HTMLElement {
             remaining.Seconds = this.timeRemaining(now, "Seconds");
         };
 
-        remaining = Object.entries(remaining);
-        remaining.forEach(([label, time], i) => this.grid[i].innerText = `${time}\n${label}`);
+        Object
+            .entries(remaining)
+            .forEach(([label, time], i) => this.grid[i].innerText = `${time}\n${label}`)
     };
 
     /**

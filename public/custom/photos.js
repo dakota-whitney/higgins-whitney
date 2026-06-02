@@ -1,8 +1,6 @@
 // Define PhotosPage custom element
 // Add static title and tag variables for use in NavBar
 export class PhotosPage extends HTMLElement {
-    static title = "Photos";
-    static tag = "photos-page";
 
     // Define custom element constructor
     constructor(){

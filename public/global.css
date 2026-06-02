@@ -84,11 +84,14 @@ img[src$="names-date.png"] {
     background-color: var(--teal);
 }
 
-/* .form-control,
-.form-control:focus {
+.form-select,
+.form-select:focus,
+.form-control,
+.form-control:focus,
+.form-control[disabled] {
     color: black;
     background-color: white;
-} */
+}
 
 .btn,
 .btn:hover {
@@ -113,6 +116,23 @@ img[src$="names.png"] {
 
 registry-page {
     margin-top: 40%;
+}
+
+.ts-control,
+.ts-control input {
+    font-size: 1rem !important;
+    cursor: initial !important;
+    border: none !important;
+}
+
+.alert-success {
+    color: var(--bs-white);
+    background-color: var(--bs-success);
+}
+
+.alert-danger {
+    color: var(--bs-white);
+    background-color: var(--bs-danger);
 }
 
 footer {

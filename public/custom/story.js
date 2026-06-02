@@ -1,8 +1,6 @@
 // Define StoryPage custom element
 // Add static title and tag variables for use in NavBar
 export class StoryPage extends HTMLElement {
-    static title = "Story";
-    static tag = "story-page";
 
     // Define custom element constructor
     constructor(){

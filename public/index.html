@@ -7,27 +7,6 @@
     <title>Corinne & Dakota</title>
     <link rel="icon"  href="images/c&d-h.png"/>
 
-    <!--
-      Firebase initialization scripts
-      update the version number as needed 
-    -->
-
-    <!-- <script defer src="/__/firebase/12.2.1/firebase-app-compat.js"></script> -->
-
-    <!-- Include only the Firebase features as you need -->
-    <!--
-      <script defer src="/__/firebase/12.2.1/firebase-database-compat.js"></script>
-      <script defer src="/__/firebase/12.2.1/firebase-auth-compat.js"></script>
-      <script defer src="/__/firebase/12.2.1/firebase-firestore-compat.js"></script>
-      <script defer src="/__/firebase/12.2.1/firebase-functions-compat.js"></script> 
-    -->
-
-    <!-- 
-      Initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <!-- <script defer src="/__/firebase/init.js?useEmulator=true"></script> -->
-
     <!-- Bootstrap 5.3.8 CSS -->
     <link 
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
@@ -35,6 +14,9 @@
       integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
       crossorigin="anonymous"
     >
+
+    <!-- Tom Select CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.6.1/dist/css/tom-select.css" rel="stylesheet">
 
     <!-- Google Fonts - Dawning of a New Day -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +28,11 @@
 
   </head>
   <body>
+
+    <!-- Global loading spinner -->
+    <div class="spinner-border position-absolute top-50 start-50 z-1 d-none" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
 
     <!-- Bootstrap Navbar -->
     <nav class="navbar sticky-top navbar-expand-lg shadow py-0">
@@ -103,8 +90,7 @@
       />
       <img
         src="images/names.png" 
-        class="img-fluid"
-        style="display:none;"
+        class="img-fluid d-none"
       />
     </footer>
 
@@ -115,6 +101,8 @@
       <div class="container">
         <div class="d-flex flex-row flex-wrap justify-content-center align-items-center gap-1">
           <div class="d-flex flex-column justify-content-center align-items-center">
+
+            <!-- Initials and date image -->
             <img
               src="images/names-date.png"
               alt="Wedding date"
@@ -124,8 +112,14 @@
             />
             <h1 class="dawning-of-a-new-day-regular">Guests arrive at 5pm</h1>
             <h2 class="dawning-of-a-new-day-regular" style="color: var(--mid-teal)">Reception to follow</h2>
+
+            <!-- RSVP button -->
+            <button type="button" class="btn btn-primary">RSVP Here</button>
+
           </div>
           <div class="d-flex flex-column justify-content-center align-items-center">
+
+            <!-- Engagement image -->
             <img
               src="gallery/IMG_7032.jpg"
               alt="Engagement photo"
@@ -135,10 +129,9 @@
             />
           </div>
         </div>
-        <div 
-          id="countdown" 
-          class="container dawning-of-a-new-day-regular"
-        >
+
+        <!-- Countdown grid -->
+        <div id="countdown" class="container dawning-of-a-new-day-regular">
           <div class="row">
             <div class="col col-6"></div>
             <div class="col col-6 pink"></div>
@@ -161,7 +154,7 @@
     </template>
 
     <!-- Gallery Template -->
-    <template id="gallery-page">
+    <template id="photos-page">
       <div class="container text-center">
         <h1 class="page-header dawning-of-a-new-day-regular d-block text-decoration-underline">Photos</h1>
         <div id="gallery" class="d-flex flex-wrap justify-content-center gap-3"></div>
@@ -190,40 +183,124 @@
     </template>
 
     <!-- RSVP Template -->
-    <!-- <template id="rsvp-page">
+    <template id="rsvp-page">
+
+      <!-- Submission error alert - hidden by default -->
+      <div class="alert alert-danger d-none" role="alert">
+        Something went wrong
+      </div>
+      
       <div class="container">
         <h1 class="page-header dawning-of-a-new-day-regular d-block">RSVP</h1>
+
+        <!-- Submission success message -->
+        <p class="text-center fw-bolder d-none">RSVP Submitted</p>
+
+        <!-- RSVP form -->
         <form>
-          <div class="input-group mb-3">
-            <span class="input-group-text">Name:</span>
-            <input type="text" class="form-control" />
-          </div>
-          <div class="input-group mb-3">
-            <span class="input-group-text">Plus 1:</span>
-            <input type="text" class="form-control" />
-          </div>
-          <div class="input-group mb-3">
-            <span class="input-group-text">Food option:</span>
-            <input type="text" class="form-control" />
-          </div>
-          <button type="submit" class="btn btn-primary">Submit</button>
+
+          <!-- Guest 1 -->
+          <fieldset id="guest1">
+            <legend>Guest 1</legend>
+
+            <!-- Name row -->
+            <div class="row">
+              <div class="col col-4">
+                <label class="form-label input-group-text" for="guest1-name">Name:</label>
+              </div>
+              <div class="col col-6">
+                <select id="guest1-name" class="form-select" aria-label="Guest name select"></select>
+              </div>
+            </div>
+
+            <!-- Attending row -->
+            <div class="row invisible">
+              <div class="col col-4">
+                <span class="form-label input-group-text">Attending?</span>
+              </div>
+              <div class="col col-2 d-flex align-items-center">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="guest1-attending" id="guest1-yes" value="Yes">
+                  <label class="form-check-label" for="guest1-yes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="guest1-attending" id="guest1-no" value="No" checked>
+                  <label class="form-check-label" for="guest1-no">No</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meal row -->
+            <div class="row invisible">
+              <div class="col col-4">
+                <label class="form-label input-group-text" for="guest1-meal">Meal:</label>
+              </div>
+              <div class="col col-6">
+                <select id="guest1-meal" class="form-select meal-select" aria-label="Guest 1 meal select"></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Guest 2 -->
+          <fieldset id="guest2" class="invisible">
+            <legend>Guest 2</legend>
+
+            <!-- Name row -->
+            <div class="row">
+              <div class="col col-4">
+                <label class="form-label input-group-text" for="guest2-name">Name:</label>
+              </div>
+              <div class="col col-6">
+                <input type="text" class="form-control" id="guest2-name" disabled readonly>
+              </div>
+            </div>
+
+            <!-- Attending row -->
+            <div class="row">
+              <div class="col col-4">
+                <span class="form-label input-group-text">Attending?</span>
+              </div>
+              <div class="col col-2 d-flex align-items-center">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="guest2-attending" id="guest2-yes" value="Yes">
+                  <label class="form-check-label" for="guest2-yes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="guest2-attending" id="guest2-no" value="No" checked>
+                  <label class="form-check-label" for="guest2-no">No</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meal row -->
+            <div class="row">
+              <div class="col col-4">
+                <label class="form-label input-group-text" for="guest2-meal">Meal:</label>
+              </div>
+              <div class="col col-6">
+                <select id="guest2-meal" class="form-select meal-select" aria-label="Guest 2 meal select"></select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Submit button -->
+          <button id="submit-rsvp" type="submit" class="btn btn-primary invisible">Submit</button>
         </form>
       </div>
-    </template> -->
+    </template>
 
     <!-- Bootstrap 5.3.8 JS -->
-    <!-- <script 
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" 
-      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" 
-      crossorigin="anonymous"
-    >
-    </script> -->
-
     <script 
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
       crossorigin="anonymous"
     ></script>
+
+    <!-- DOM Purify -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.5/dist/purify.min.js"></script>
+
+    <!-- Tom Select -->
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.6.1/dist/js/tom-select.base.js"></script>
 
     <!-- Entry script for custom elements -->
     <script src="index.js" type="module"></script>

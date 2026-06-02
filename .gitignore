@@ -71,5 +71,11 @@ node_modules/
 # Mac-created tracking file
 .DS_Store
 
-#RSVP Page
-public/custom/rsvp.js
+# Functions test file
+main_test.py
+
+# Oauth client secret file
+client_secret.json
+
+# Service account credentials file
+service_account.json
