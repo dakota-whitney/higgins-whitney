@@ -33,6 +33,7 @@
       "ignore": [
         "venv",
         ".git",
+        "client_secret.json",
         "firebase-debug.log",
         "firebase-debug.*.log",
         "*.local"
