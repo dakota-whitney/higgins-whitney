@@ -12,13 +12,12 @@ export class PhotosPage extends HTMLElement {
      * Create and append each photo to the inner gallery div as an img element
      */
     connectedCallback(){
-        console.log(this.constructor.name + " connected to DOM");
         const gallery = this.querySelector("#gallery");
 
         for(const file of photos){
             const img = document.createElement("img");
 
-            img.src = "gallery/" + file;
+            img.src = "images/gallery/" + file;
             img.alt = file;
             img.classList.add("img-fluid");
             img.width = 400;

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Corinne & Dakota</title>
+    <link rel="icon"  href="images/c&d-h.png"/>
+
+    <!-- Bootstrap 5.3.8 CSS -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet" >
+
+    <!-- Google Fonts - Dawning of a New Day -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dawning+of+a+New+Day&display=swap" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link href="./css/global.css" rel="stylesheet">
+
+  </head>
+  <body>
+
+    <!-- Global loading spinner -->
+    <div class="spinner-border position-absolute top-50 start-50 z-1 d-none" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <!-- Bootstrap Navbar -->
+    <nav class="navbar sticky-top navbar-expand-lg shadow py-0">
+      <div class="container-fluid">
+        <a class="navbar-brand dawning-of-a-new-day-regular">Corinne & Dakota</a>
+        <button 
+          class="navbar-toggler bg-white" 
+          type="button" 
+          data-bs-toggle="collapse" 
+          data-bs-target="#navbarSupportedContent" 
+          aria-controls="navbarSupportedContent" 
+          aria-expanded="false" 
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="d-flex flex-column justify-content-center text-center">
+
+      <!-- Bootstrap Carousel -->
+      <div id="pages" class="carousel slide" data-bs-theme="dark">
+        <div class="carousel-inner"></div>
+        <button
+          class="carousel-control-prev position-fixed" 
+          type="button" 
+          data-bs-slide="prev"
+          data-bs-target="#pages"
+        >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next position-fixed" 
+          type="button" 
+          data-bs-slide="next"
+          data-bs-target="#pages"
+        >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="container-fluid d-flex justify-content-center">
+      <img
+        src="images/pearl.png" 
+        class="img-fluid"
+      />
+      <img
+        src="images/names.png" 
+        class="img-fluid d-none"
+      />
+    </footer>
+
+    <!-- Templates for custom carousel elements -->
+
+    <!-- Home template -->
+    <template id="home-page">
+      <div class="container">
+        <div class="d-flex flex-row flex-wrap justify-content-center align-items-center gap-1">
+          <div class="d-flex flex-column justify-content-center align-items-center">
+
+            <!-- Initials and date image -->
+            <img
+              src="images/names-date.png"
+              alt="Wedding date"
+              class="img-fluid"
+              width="750"
+              height="150"
+            />
+
+          </div>
+          <div class="d-flex flex-column justify-content-center align-items-center">
+
+            <!-- Engagement image -->
+            <img
+              src="images/gallery/IMG_7032.jpg"
+              alt="Engagement photo"
+              class="img-fluid"
+              width="400"
+              height="400"
+            />
+          </div>
+        </div>
+
+      </div>
+    </template>
+
+    <!-- Story Template -->
+    <template id="story-page">
+      <div class="container d-flex flex-column justify-content-center align-items-center text-start">
+        <h1 class="page-header dawning-of-a-new-day-regular d-block text-decoration-underline">Our Story</h1>
+        <img src="images/gallery/IMG_3305.jpg" class="img-fluid" width=400 height=500 />
+        <div id="story" class="lead"></div>
+      </div>
+    </template>
+
+    <!-- Gallery Template -->
+    <template id="photos-page">
+      <div class="container text-center">
+        <h1 class="page-header dawning-of-a-new-day-regular d-block text-decoration-underline">Photos</h1>
+        <div id="gallery" class="d-flex flex-wrap justify-content-center gap-3"></div>
+      </div>
+    </template>
+
+    <!-- Bootstrap 5.3.8 JS -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+
+    <!-- Entry script for custom elements -->
+    <script src="./js/index.js" type="module"></script>
+  </body>
+</html>

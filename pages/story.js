@@ -12,7 +12,6 @@ export class StoryPage extends HTMLElement {
      * Append each story line to the inner story div as a p element
      */
     connectedCallback(){
-        console.log(this.constructor.name + " connected to DOM");
         const story = this.querySelector("#story");
         for(const line of storyLines) story.innerHTML += `<p>${line}</p>`;
     };

@@ -67,3 +67,10 @@ node_modules/
 
 # Mac-created tracking file
 .DS_Store
+
+# Images
+images/
+
+# Bootstrap
+css/bootstrap.min.css
+js/bootstrap.bundle.min.js

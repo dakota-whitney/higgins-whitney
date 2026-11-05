@@ -1,13 +1,12 @@
 // Import custom elements - each is slide content in the carousel
-import { HomePage } from "./custom/home.js";
-import { StoryPage } from "./custom/story.js"
-import { PhotosPage } from "./custom/photos.js";
-import { LocationPage } from "./custom/location.js";
-import { RegistryPage } from "./custom/registry.js";
-import { RSVPPage } from "./custom/rsvp.js";
+import { HomePage } from "../pages/home.js";
+import { StoryPage } from "../pages/story.js"
+import { PhotosPage } from "../pages/photos.js";
 
 // Create references to nav elements
 const brand = document.querySelector(".navbar-brand");
+brand.href = "#Home";
+
 const navBar = document.querySelector(".navbar-nav");
 
 // Create references to carousel elements
@@ -23,10 +22,7 @@ const templates = document.querySelectorAll("template[id$='page']");
 const pages = [
     HomePage,
     StoryPage,
-    PhotosPage,
-    LocationPage,
-    RegistryPage,
-    RSVPPage
+    PhotosPage
 ];
 
 // Create onLoad handler for when the page loads
@@ -34,7 +30,6 @@ const pages = [
 function onLoad(){
     const hash = location.hash;
     if(!hash) return;
-    console.log(hash);
 
     const pageIndex = Array
         .from([...templates].keys())
@@ -59,15 +54,15 @@ templates.forEach((template, i) => {
     carouselPage.append(templateClone);
 
     innerCarousel.append(carouselPage);
+    if(i === 0) return brand.onclick = () => bsCarousel.to(i);
 
     const pageNav = document.createElement("li");
     pageNav.classList.add("nav-item");
 
-    if(i === 0) return brand.onclick = () => bsCarousel.to(i);
     pageNav.onclick = () => bsCarousel.to(i);
 
     let [title] = template.id.split("-");
-    title = title === "rsvp" ? title.toUpperCase() : title[0].toUpperCase() + title.slice(1);
+    title = title[0].toUpperCase() + title.slice(1);
 
     pageNav.innerHTML = `<a class="nav-link" aria-current="page" href="#${title}">${title}</a>`;
     navBar.append(pageNav);
@@ -85,13 +80,9 @@ function slideFooter(e){
     if(e.to === 0){
         footerImgs[0].classList.remove("d-none");
         footerImgs[1].classList.add("d-none");
-        // footerImgs[0].style.display = "initial";
-        // footerImgs[1].style.display = "none";
     } else {
         footerImgs[0].classList.add("d-none");
         footerImgs[1].classList.remove("d-none");
-        // footerImgs[0].style.display = "none";
-        // footerImgs[1].style.display = "initial";
     };
 };
 
