@@ -1,0 +1,38 @@
+{% extends "layout.html" %} 
+{% block title %} Home {% endblock %} 
+
+{% block content %}
+<div class="container">
+  <div
+    class="d-flex flex-row flex-wrap justify-content-center align-items-center gap-1"
+  >
+    <div class="d-flex flex-column justify-content-center align-items-center">
+      <!-- Initials and date image -->
+      <img
+        src="{{ url_for('static', filename='images/names-date.png') }}"
+        alt="Wedding date"
+        class="img-fluid"
+        width="750"
+        height="150"
+      />
+    </div>
+    <div class="d-flex flex-column justify-content-center align-items-center">
+      <!-- Engagement image -->
+      <img
+        src="{{ url_for('static', filename='images/gallery/IMG_7032.jpg') }}"
+        alt="Engagement photo"
+        class="img-fluid"
+        width="400"
+        height="400"
+      />
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+  <img
+    src="{{ url_for('static', filename='images/pearl.png') }}"
+    class="img-fluid"
+  />
+{% endblock %}

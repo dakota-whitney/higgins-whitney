@@ -1,0 +1,17 @@
+# Mac-created tracking file
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+
+# Git
+.git/
+.gitignore
+
+# Firebase
+firebase.json
+.firebaserc
+
+# README
+README.md
